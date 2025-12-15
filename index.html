@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grabient — Landing</title>
+  <meta name="description" content="Landing page estilo Grabient." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="./">
+      <span class="logo-mark"></span>
+      <span class="logo-text">VibeMaker</span>
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="#explorar">Explorar</a>
+      <a href="#noticias">News</a>
+      <a href="#devs">Developers</a>
+      <a href="#designers">Designers</a>
+      <a class="login-link" href="auth.html">Entrar</a>
+    </nav>
+  </header>
+
+  <main class="hero" id="explorar">
+    <h1 class="word">
+      <span class="gradient-text">V&nbsp;I&nbsp;B&nbsp;E&nbsp;M&nbsp;A&nbsp;K&nbsp;E&nbsp;R</span>
+    </h1>
+    <p class="sub">Making Parties Great Again</p>
+    <a class="cta" href="auth.html">Entrar / Criar conta</a>
+  </main>
+
+  <section class="content">
+    <div class="card">
+      <h2>Porquê este template?</h2>
+      <p>Layout minimalista, tipografia limpa e um fundo com gradientes suaves criam uma sensação moderna sem distrair do conteúdo principal.</p>
+    </div>
+    <div class="card">
+      <h2>Integração Firebase</h2>
+      <p>A autenticação acontece numa página dedicada (<code>auth.html</code>) e ao iniciar sessão os dados são sincronizados na coleção <code>users/&lt;uid&gt;</code> do Firestore.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">© <span id="year"></span> Grabient — Template de exemplo.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

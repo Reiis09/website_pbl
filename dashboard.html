@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — Grabient</title>
+  <meta name="description" content="Lista de eventos do projeto (Firebase Firestore)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+
+  <header class="site-header header--dash">
+    <a class="logo" href="./">
+      <span class="logo-mark"></span>
+      <span class="logo-text">Grabient</span>
+    </a>
+    <nav class="main-nav">
+      <a href="dashboard.html" class="active">Eventos</a>
+      <a href="#" class="disabled" title="Brevemente">Favoritos</a>
+    </nav>
+    <div class="user-area">
+      <span id="userEmail" class="user-email"></span>
+      <button id="signOut" class="btn small outline">Terminar sessão</button>
+    </div>
+  </header>
+
+  <main class="dash-wrap">
+    <section class="dash-hero">
+      <h1 class="word"><span class="gradient-text">Eventos</span></h1>
+      <p class="sub">Explora os eventos disponíveis. Serão sincronizados com a app via Firebase.</p>
+    </section>
+
+    <section class="events">
+      <div id="loader" class="loader">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span>A carregar eventos…</span>
+      </div>
+
+      <div id="empty" class="empty" hidden>
+        <p>Sem eventos para já.</p>
+        <p class="muted">Quando adicionares documentos em <code>events</code> no Firestore, eles aparecem aqui.</p>
+      </div>
+
+      <div id="grid" class="grid" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© <span id="year"></span> Grabient — Dashboard.</footer>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

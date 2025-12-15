@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autenticação — Grabient</title>
+  <meta name="description" content="Entrar, criar conta ou recuperar palavra‑passe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="auth-body">
+  <div class="bg-blobs" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="./">
+      <span class="logo-mark"></span>
+      <span class="logo-text">Grabient</span>
+    </a>
+    <a class="login-link" href="./">← Voltar</a>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-grid">
+      <section class="auth-hero">
+        <span class="badge">Beta</span>
+        <h1 class="word">
+          <span class="gradient-text">Bem‑vindo</span>
+        </h1>
+        <p class="sub">Acede com a tua conta para sincronizares com a app.</p>
+        <div class="divider"></div>
+        <ul class="bullets">
+          <li>Fundo animado e UI consistente</li>
+          <li>Toasts de sucesso/erro</li>
+          <li>Fluxo Email/Senha + recuperação</li>
+        </ul>
+      </section>
+
+      <section class="auth-card">
+        <div class="seg" role="tablist" aria-label="Autenticação">
+          <button type="button" class="seg-btn active" data-tab="signin">Entrar</button>
+          <button type="button" class="seg-btn" data-tab="signup">Criar conta</button>
+          <button type="button" class="seg-btn" data-tab="reset">Recuperar</button>
+          <span class="seg-indicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="panels">
+          <!-- Sign in -->
+          <form id="signin" class="panel active" autocomplete="on">
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="inEmail" required placeholder="email@dominio.com" />
+            </label>
+            <label class="field with-toggle">
+              <span>Palavra‑passe</span>
+              <input type="password" id="inPass" required minlength="6" placeholder="••••••••" />
+              <button class="eye" type="button" aria-label="Mostrar/ocultar palavra‑passe" data-target="inPass">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z" fill="currentColor"/></svg>
+              </button>
+            </label>
+            <div class="row-between">
+              <a class="small forgot" href="#" data-goto="reset">Esqueceste‑te da palavra‑passe?</a>
+            </div>
+            <button class="btn primary spin-on-submit" type="submit">
+              <span>Entrar</span><span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="error" id="inError" hidden></p>
+          </form>
+
+          <!-- Sign up -->
+          <form id="signup" class="panel" autocomplete="on">
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="upEmail" required placeholder="email@dominio.com" />
+            </label>
+            <label class="field with-toggle">
+              <span>Palavra‑passe (mín. 6)</span>
+              <input type="password" id="upPass" required minlength="6" placeholder="mínimo 6 caracteres" />
+              <button class="eye" type="button" aria-label="Mostrar/ocultar palavra‑passe" data-target="upPass">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z" fill="currentColor"/></svg>
+              </button>
+            </label>
+            <button class="btn primary spin-on-submit" type="submit">
+              <span>Criar conta</span><span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="muted">Enviamos um email de verificação após o registo.</p>
+            <p class="error" id="upError" hidden></p>
+          </form>
+
+          <!-- Reset -->
+          <form id="reset" class="panel" autocomplete="on">
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="rsEmail" required placeholder="email@dominio.com" />
+            </label>
+            <button class="btn primary spin-on-submit" type="submit">
+              <span>Enviar link</span><span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="error" id="rsError" hidden></p>
+          </form>
+        </div>
+
+        <div class="meta">
+          <span id="authStatus">Não autenticado.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
